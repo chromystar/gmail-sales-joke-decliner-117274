@@ -1,0 +1,171 @@
+/* Styles for Gmail Joke Decline Extension */
+
+/* Main joke button styling */
+.joke-decline-button {
+  display: inline-block;
+  margin-left: 8px;
+  margin-right: 4px;
+  cursor: pointer;
+  user-select: none;
+  vertical-align: middle;
+}
+
+.joke-button-content {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  border-radius: 18px;
+  padding: 6px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Google Sans', Roboto, Arial, sans-serif;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  min-height: 32px;
+}
+
+.joke-decline-button:hover .joke-button-content {
+  background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+  box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  transform: translateY(-1px);
+}
+
+.joke-decline-button:active .joke-button-content {
+  transform: translateY(0);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.joke-button-text {
+  white-space: nowrap;
+}
+
+/* Bounce animation for button click */
+.joke-button-bounce {
+  animation: jokeButtonBounce 0.6s ease-in-out;
+}
+
+@keyframes jokeButtonBounce {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(0.95) rotate(-2deg); }
+  50% { transform: scale(1.05) rotate(1deg); }
+  75% { transform: scale(0.98) rotate(-0.5deg); }
+}
+
+/* Confetti animation styles */
+.confetti-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  overflow: hidden;
+}
+
+.confetti-piece {
+  position: absolute;
+  top: -10px;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  animation: confettiFall 3s linear forwards;
+}
+
+@keyframes confettiFall {
+  0% {
+    transform: translateY(-100vh) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Integration with Gmail's existing button styles */
+.aaa .joke-decline-button {
+  display: inline-flex;
+  align-items: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .joke-button-content {
+    padding: 4px 8px;
+    font-size: 12px;
+    min-height: 28px;
+  }
+  
+  .joke-button-text {
+    font-size: 11px;
+  }
+}
+
+/* Dark theme support */
+@media (prefers-color-scheme: dark) {
+  .joke-button-content {
+    background: linear-gradient(135deg, #4a5568 0%, #2d3748 100%);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+  }
+  
+  .joke-decline-button:hover .joke-button-content {
+    background: linear-gradient(135deg, #3a4356 0%, #1f2937 100%);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.4);
+  }
+}
+
+/* Ensure button appears properly in Gmail's interface */
+.ar9 .joke-decline-button,
+.T-I.J-J5-Ji.aoO.T-I-atl.L3 .joke-decline-button {
+  margin: 0 4px;
+}
+
+/* Loading state for button */
+.joke-button-loading .joke-button-content {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.joke-button-loading .joke-button-text::after {
+  content: "...";
+  animation: loadingDots 1.5s infinite;
+}
+
+@keyframes loadingDots {
+  0%, 20% { content: "..."; }
+  40% { content: ""; }
+  60% { content: "."; }
+  80% { content: ".."; }
+}
+
+/* Success state after sending */
+.joke-button-success .joke-button-content {
+  background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+}
+
+.joke-button-success .joke-button-text::before {
+  content: "✓ ";
+}
+
+/* Accessibility improvements */
+.joke-decline-button:focus {
+  outline: 2px solid #4299e1;
+  outline-offset: 2px;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .joke-button-content {
+    background: #000;
+    color: #fff;
+    border: 2px solid #fff;
+  }
+  
+  .joke-decline-button:hover .joke-button-content {
+    background: #333;
+  }
+}

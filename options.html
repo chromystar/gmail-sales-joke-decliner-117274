@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joke Decline Settings</title>
+    <link rel="stylesheet" href="options.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🎭 Joke Decline Settings</h1>
+            <p>Customize your humorous decline responses for sales emails</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Response Categories -->
+            <section class="section">
+                <h2>Response Categories</h2>
+                <p>Choose which types of humor you'd like to use:</p>
+                
+                <div class="category-grid">
+                    <label class="category-item">
+                        <input type="checkbox" id="classic" value="classic" checked>
+                        <div class="category-content">
+                            <h3>Classic Jokes</h3>
+                            <p>Timeless humor that never gets old</p>
+                        </div>
+                    </label>
+                    
+                    <label class="category-item">
+                        <input type="checkbox" id="excuses" value="excuses" checked>
+                        <div class="category-content">
+                            <h3>Playful Excuses</h3>
+                            <p>Creative reasons to decline</p>
+                        </div>
+                    </label>
+                    
+                    <label class="category-item">
+                        <input type="checkbox" id="popculture" value="popculture" checked>
+                        <div class="category-content">
+                            <h3>Pop Culture</h3>
+                            <p>References to movies, TV, and more</p>
+                        </div>
+                    </label>
+                    
+                    <label class="category-item">
+                        <input type="checkbox" id="absurd" value="absurd" checked>
+                        <div class="category-content">
+                            <h3>Absurdist Humor</h3>
+                            <p>Wonderfully weird and random</p>
+                        </div>
+                    </label>
+                    
+                    <label class="category-item">
+                        <input type="checkbox" id="puns" value="puns" checked>
+                        <div class="category-content">
+                            <h3>Puns & Wordplay</h3>
+                            <p>Clever word jokes and puns</p>
+                        </div>
+                    </label>
+                </div>
+            </section>
+
+            <!-- Response Preview -->
+            <section class="section">
+                <h2>Response Preview</h2>
+                <p>Here are some examples from your selected categories:</p>
+                <div class="preview-container">
+                    <div id="response-preview" class="response-list">
+                        <!-- Responses will be populated by JavaScript -->
+                    </div>
+                    <button id="refresh-preview" class="btn btn-secondary">🔄 Show Different Examples</button>
+                </div>
+            </section>
+
+            <!-- Custom Responses -->
+            <section class="section">
+                <h2>Custom Responses</h2>
+                <p>Add your own witty decline messages:</p>
+                
+                <div class="custom-response-form">
+                    <textarea id="new-response" placeholder="Enter your custom funny response here..." rows="3"></textarea>
+                    <button id="add-response" class="btn btn-primary">Add Response</button>
+                </div>
+                
+                <div id="custom-responses-list" class="custom-responses">
+                    <!-- Custom responses will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Settings Actions -->
+            <section class="section">
+                <div class="actions">
+                    <button id="save-settings" class="btn btn-primary">💾 Save Settings</button>
+                    <button id="reset-settings" class="btn btn-secondary">🔄 Reset to Defaults</button>
+                </div>
+                <div id="status-message" class="status-message"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>Made with ❤️ for productive procrastination</p>
+        </footer>
+    </div>
+
+    <script src="responses.js"></script>
+    <script src="options.js"></script>
+</body>
+</html>

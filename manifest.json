@@ -1,0 +1,38 @@
+{
+  "manifest_version": 3,
+  "name": "Joke Decline",
+  "version": "1.0.0",
+  "description": "Decline sales emails with humor - add witty auto-responses to Gmail",
+  
+  "permissions": [
+    "activeTab",
+    "storage"
+  ],
+  
+  "host_permissions": [
+    "https://mail.google.com/*"
+  ],
+  
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Joke Decline Settings"
+  },
+  
+  "options_page": "options.html",
+  
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png", 
+    "128": "icon128.png"
+  },
+  
+}
